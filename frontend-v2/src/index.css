@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 246 247 243;
+    --surface: 238 241 234;
+    --card: 255 255 255;
+    --line: 220 226 214;
+    --fg: 16 20 15;
+    --muted: 104 113 102;
+    --accent-ink: 70 110 10;
+  }
+  .dark {
+    --bg: 9 11 10;
+    --surface: 17 21 18;
+    --card: 23 28 24;
+    --line: 38 46 40;
+    --fg: 245 247 242;
+    --muted: 146 155 145;
+    --accent-ink: 182 243 74;
+  }
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-bg text-fg font-sans; font-feature-settings: 'cv11', 'ss01'; }
+  ::selection { background: #B6F34A; color: #0B1200; }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+}
+
+@layer components {
+  .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .accent-text { color: rgb(var(--accent-ink)); }
+  .card { @apply rounded-2xl border border-line bg-card; }
+  .glow { box-shadow: 0 0 0 1px rgb(182 243 74 / 0.25), 0 10px 40px -12px rgb(182 243 74 / 0.35); }
+  .grid-bg {
+    background-image: linear-gradient(rgb(var(--line) / .5) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / .5) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .input {
+    @apply h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm text-fg outline-none transition
+      placeholder:text-muted/70 focus:border-lime/60 focus:ring-2 focus:ring-lime/20;
+  }
+}

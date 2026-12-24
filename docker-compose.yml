@@ -1,0 +1,21 @@
+# Starts RabbitMQ (message queue) and Keycloak (login server).
+# Postgres and MongoDB already run in your own containers: fitness-postgres and fitness-mongo.
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: fitness-rabbitmq
+    ports:
+      - "5672:5672"     # apps connect here
+      - "15672:15672"   # web dashboard: http://localhost:15672 (guest / guest)
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    container_name: fitness-keycloak
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8181:8080"     # Keycloak admin: http://localhost:8181 (admin / admin)
+    volumes:
+      - ./keycloak/fitness-realm.json:/opt/keycloak/data/import/fitness-oauth2-realm.json
